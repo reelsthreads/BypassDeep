@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linkvertise Bypass</title>
+    <style>
+        :root {
+            --primary: #6e8efb;
+            --secondary: #a777e3;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        #urlInput {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #urlInput:focus {
+            border-color: var(--primary);
+        }
+        
+        #bypassBtn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        #bypassBtn:hover {
+            background: #5a7de3;
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .result-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        #directLink {
+            color: var(--primary);
+            word-break: break-all;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .copy-btn {
+            background: var(--success);
+            color: white;
+        }
+        
+        .copy-btn:hover {
+            background: #218838;
+        }
+        
+        .open-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .open-btn:hover {
+            background: #5a7de3;
+        }
+        
+        .how-to-use {
+            margin-top: 30px;
+        }
+        
+        .how-to-use h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .steps {
+            list-style-type: none;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .disclaimer {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .service-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+            
+            #urlInput {
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+            
+            #bypassBtn {
+                border-radius: 8px;
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Linkvertise Bypass</h1>
+            <p class="description">Skip the ads and get direct access to your content. Paste your Linkvertise URL below to get started.</p>
+            
+            <div class="services">
+                <div class="service-badge">Linkvertise</div>
+                <div class="service-badge">AdFly</div>
+                <div class="service-badge">Shorte.st</div>
+                <div class="service-badge">AdFocus</div>
+                <div class="service-badge">More...</div>
+            </div>
+        </header>
+        
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="Paste your Linkvertise URL here...">
+            <button id="bypassBtn">Bypass</button>
+        </div>
+        
+        <div class="loading">
+            <div class="loader"></div>
+            <p>Processing your link...</p>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-box">
+                <p class="result-title">Direct Link:</p>
+                <a id="directLink" href="#" target="_blank"></a>
+                <div class="action-buttons">
+                    <button id="copyBtn" class="action-btn copy-btn">Copy Link</button>
+                    <a id="openLink" href="#" target="_blank">
+                        <button class="action-btn open-btn">Open Link</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="how-to-use">
+            <h2>How to Use</h2>
+            <ul class="steps">
+                <li>Copy the Linkvertise URL you want to bypass</li>
+                <li>Paste it in the input field above</li>
+                <li>Click the "Bypass" button</li>
+                <li>Wait a few seconds for processing</li>
+                <li>Copy the direct link or click to access content</li>
+            </ul>
+        </div>
+        
+        <div class="disclaimer">
+            <p><strong>Disclaimer:</strong> This tool is for educational purposes only. We do not endorse or encourage bypassing legitimate paywalls or accessing paid content without proper authorization. Please respect content creators and their monetization methods.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Linkvertise Bypass Tool &copy; 2023</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlInput = document.getElementById('urlInput');
+            const bypassBtn = document.getElementById('bypassBtn');
+            const directLink = document.getElementById('directLink');
+            const openLink = document.getElementById('openLink');
+            const copyBtn = document.getElementById('copyBtn');
+            const resultContainer = document.querySelector('.result-container');
+            const loading = document.querySelector('.loading');
+            
+            // Function to simulate bypass process
+            function bypassLinkvertise(url) {
+                return new Promise((resolve) => {
+                    // Simulate API call delay
+                    setTimeout(() => {
+                        // This is a simplified simulation
+                        // In a real implementation, you would need to decode the URL properly
+                        let directUrl;
+                        
+                        // Simple simulation of different bypass scenarios
+                        if (url.includes('linkvertise.com')) {
+                            directUrl = url.replace('linkvertise.com', 'direct.example');
+                        } else if (url.includes('adf.ly')) {
+                            directUrl = url.replace('adf.ly', 'direct.example');
+                        } else {
+                            // For demonstration, just modify the URL slightly
+                            directUrl = "https://direct.example/content?from=" + encodeURIComponent(url);
+                        }
+                        
+                        resolve(directUrl);
+                    }, 2000);
+                });
+            }
+            
+            // Handle bypass button click
+            bypassBtn.addEventListener('click', async function() {
+                const url = urlInput.value.trim();
+                
+                if (!url) {
+                    alert('Please enter a URL');
+                    return;
+                }
+                
+                if (!isValidUrl(url)) {
+                    alert('Please enter a valid URL');
+                    return;
+                }
+                
+                // Show loading, hide results
+                loading.style.display = 'block';
+                resultContainer.style.display = 'none';
+                
+                try {
+                    const directUrl = await bypassLinkvertise(url);
+                    
+                    // Display result
+                    directLink.href = directUrl;
+                    directLink.textContent = directUrl;
+                    openLink.href = directUrl;
+                    resultContainer.style.display = 'block';
+                } catch (error) {
+                    alert('Error processing URL: ' + error.message);
+                } finally {
+                    loading.style.display = 'none';
+                }
+            });
+            
+            // Handle copy button click
+            copyBtn.addEventListener('click', function() {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = directLink.href;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+                
+                // Visual feedback
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                copyBtn.style.background = '#138496';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            });
+            
+            // Allow pressing Enter to submit
+            urlInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    bypassBtn.click();
+                }
+            });
+            
+            // Simple URL validation
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
